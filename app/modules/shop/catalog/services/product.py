@@ -274,6 +274,7 @@ class ProductService:
     # DELETE
     # ------------------------------------------------------------------
 
+    
     def delete_product(
         self,
         *,
@@ -292,4 +293,11 @@ class ProductService:
                 f"'{public_id}' does not exist."
             )
 
+        if not product.is_active:
+            raise ValueError(
+                "Product is already inactive."
+            )
+
+        # Archive instead of physically deleting.
+        # This preserves inventory and transaction history.
         self.product_repository.delete(product)

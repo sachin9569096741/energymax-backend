@@ -210,10 +210,16 @@ class ProductRepository:
     # DELETE
     # ---------------------------------------------------------
 
-    def delete(
-        self,
-        product: Product,
-    ) -> None:
+    
+    def delete(self, product: Product) -> Product:
+        """
+        Soft-delete a product.
+        Preserve variants and inventory history.
+        """
+        product.is_active = False
 
-        self.db.delete(product)
+        self.db.add(product)
         self.db.flush()
+        self.db.refresh(product)
+
+        return product
