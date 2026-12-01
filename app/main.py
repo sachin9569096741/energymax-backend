@@ -8,7 +8,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core import cloudinary
 
+from app.modules.announcements.routes.admin import (
+    router as admin_announcement_router,
+)
 
+from app.modules.announcements.routes.public import (
+    router as public_announcement_router,
+)
 # ============================================================
 # ADMIN - AUTHENTICATION & USER MANAGEMENT
 # ============================================================
@@ -109,7 +115,14 @@ from app.modules.shop.coupons.routes import (
 from app.modules.affiliate.routes.public import (
     router as affiliate_public_router,
 )
+from app.modules.news.routes.admin import router as news_admin_router
+from app.modules.news.routes.public import router as news_public_router
 
+from app.modules.blog.routes.admin import router as blog_admin_router
+from app.modules.blog.routes.public import router as blog_public_router
+
+from app.modules.gallery.routes.admin import router as gallery_admin_router
+from app.modules.gallery.routes.public import router as gallery_public_router
 from app.modules.affiliate.routes.admin import (
     router as affiliate_admin_router,
     affiliates_router as affiliates_admin_router,
@@ -328,6 +341,30 @@ app.include_router(
     prefix="/api/v1",
 )
 
+# ------------------------------------------------------------
+# ANNOUNCEMENTS
+# ------------------------------------------------------------
+
+app.include_router(
+    admin_announcement_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    public_announcement_router,
+    prefix="/api/v1",
+)
+
+
+
+app.include_router(news_admin_router, prefix="/api/v1")
+app.include_router(news_public_router, prefix="/api/v1")
+
+app.include_router(blog_admin_router, prefix="/api/v1")
+app.include_router(blog_public_router, prefix="/api/v1")
+
+app.include_router(gallery_admin_router, prefix="/api/v1")
+app.include_router(gallery_public_router, prefix="/api/v1")
 app.include_router(
     admin_notifications_realtime_router,
     prefix="/api/v1",
