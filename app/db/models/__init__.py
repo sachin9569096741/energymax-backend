@@ -33,6 +33,7 @@ from app.modules.shop.order.models.order_status_history import OrderStatusHistor
 from app.modules.admin.notifications.models.admin_notification import (
     AdminNotification,
 )
+from app.modules.announcements.models.announcement import Announcement
 from app.modules.shop.customer.notifications.models.customer_notification import (
     CustomerNotification,
 )
@@ -130,5 +131,6 @@ __all__ = [
     "AffiliateKYCSubmission",
     "AffiliateKYCDocument",
     "AffiliateKYCReviewHistory",
-    "DigiLockerVerification"
+    "DigiLockerVerification",
+    "Announcement"
 ]
